@@ -1,0 +1,6 @@
+projectKey=cobol-localscan
+serverUrl=https://wenhan.ngrok.dev
+serverVersion=2025.5.0.113872
+dashboardUrl=https://wenhan.ngrok.dev/dashboard?id=cobol-localscan
+ceTaskId=b96daee5-43d6-40ff-baa0-85e62479017a
+ceTaskUrl=https://wenhan.ngrok.dev/api/ce/task?id=b96daee5-43d6-40ff-baa0-85e62479017a
