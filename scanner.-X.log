@@ -1,0 +1,1077 @@
+❯ sonar-scanner -Dproject.settings=./sonar-scanner.properties
+01:31:07.656 INFO  Scanner configuration file: /opt/homebrew/Cellar/sonar-scanner/8.0.1.6346/libexec/conf/sonar-scanner.properties
+01:31:07.657 INFO  Project root configuration file: /Users/wenhan.shi/work/Cobol/./sonar-scanner.properties
+01:31:07.663 INFO  SonarScanner CLI 8.0.1.6346
+01:31:07.664 INFO  Mac OS X 26.1 aarch64
+01:31:08.738 INFO  Communicating with SonarQube Server 2025.5.0.113872
+01:31:08.738 INFO  JRE provisioning: os[macos], arch[arm64]
+01:31:08.928 INFO  Starting SonarScanner Engine...
+01:31:08.928 INFO  Java 17.0.13 Eclipse Adoptium (64-bit)
+01:31:10.048 INFO  Load global settings
+01:31:10.086 INFO  Load global settings (done) | time=38ms
+01:31:10.087 INFO  Server id: 43EE9885-AZkY0J7dVCyR_wz9hy3I
+01:31:10.090 INFO  Loading required plugins
+01:31:10.090 INFO  Load plugins index
+01:31:10.104 INFO  Load plugins index (done) | time=14ms
+01:31:10.104 INFO  Load/download plugins
+01:31:10.135 INFO  Load/download plugins (done) | time=31ms
+01:31:10.164 INFO  Loaded core extensions: developer-scanner, server-common
+01:31:10.258 INFO  Process project properties
+01:31:10.264 INFO  Process project properties (done) | time=6ms
+01:31:10.270 INFO  Project key: cobol-localscan
+01:31:10.270 INFO  Base dir: /Users/wenhan.shi/work/Cobol
+01:31:10.270 INFO  Working dir: /Users/wenhan.shi/work/Cobol/.scannerwork
+01:31:10.273 INFO  Load project settings for component key: 'cobol-localscan'
+01:31:10.285 INFO  Load project settings for component key: 'cobol-localscan' (done) | time=12ms
+01:31:10.293 INFO  Load project branches
+01:31:10.303 INFO  Load project branches (done) | time=10ms
+01:31:10.303 INFO  Load branch configuration
+01:31:10.304 INFO  Load branch configuration (done) | time=1ms
+01:31:10.308 INFO  Load quality profiles
+01:31:10.334 INFO  Load quality profiles (done) | time=25ms
+01:31:10.343 WARN  SCM provider autodetection failed. Please use "sonar.scm.provider" to define SCM of your project, or disable the SCM Sensor in the project settings.
+01:31:10.344 INFO  Load active rules
+01:31:10.474 INFO  Load active rules (done) | time=130ms
+01:31:10.476 INFO  Load analysis cache
+01:31:10.487 INFO  Load analysis cache | time=11ms
+01:31:10.527 INFO  Preprocessing files...
+01:31:10.544 INFO  1 language detected in 17 preprocessed files (done) | time=18ms
+01:31:10.545 INFO  Loading plugins for detected languages
+01:31:10.545 INFO  Load/download plugins
+01:31:10.551 INFO  Load/download plugins (done) | time=6ms
+01:31:10.586 INFO  Load project repositories
+01:31:10.619 INFO  Load project repositories (done) | time=34ms
+01:31:10.624 INFO  Indexing files...
+01:31:10.624 INFO  Project configuration:
+01:31:10.627 INFO  17 files indexed (done) | time=4ms
+01:31:10.627 INFO  Quality profile for cobol: Sonar way
+01:31:10.627 INFO  ------------- Run sensors on module Sonar Cobol scan test
+01:31:10.642 INFO  Load metrics repository
+01:31:10.649 INFO  Load metrics repository (done) | time=8ms
+01:31:10.766 INFO  Sensor CobolSquidSensor [cobol]
+01:31:10.768 INFO  About to analyse COBOL Programs using 'microfocus-cobol' dialect and 'free' source code format.
+01:31:10.771 INFO  Loading cache from: server
+01:31:10.771 INFO  Existing cache invalidated and deleted, change detected in the analysis configuration
+01:31:10.793 INFO  14 source files to be analyzed
+01:31:10.842 ERROR Unable to parse COBOL source file : /Users/wenhan.shi/work/Cobol/programs/AUDITTRAIL.cbl at line 3
+
+Original contents starting from line 1 till line 23:
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. AUDITTRAIL.
+      ******************************************************************
+      * PROGRAM NAME: AUDITTRAIL                                       *
+      * DESCRIPTION:  AUDIT TRAIL ANALYSIS AND COMPLIANCE REPORTING    *
+      *               TRACKS ALL SYSTEM ACTIVITY FOR COMPLIANCE        *
+      * AUTHOR:       COBOL DEVELOPMENT TEAM                           *
+      * DATE WRITTEN: 2025-12-09                                       *
+      * VERSION:      1.0.0                                            *
+      ******************************************************************
+
+       ENVIRONMENT DIVISION.
+       CONFIGURATION SECTION.
+       SOURCE-COMPUTER. IBM-AS400.
+       OBJECT-COMPUTER. IBM-AS400.
+
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT AUDIT-LOG-INPUT
+               ASSIGN TO "AUDITLOG"
+               ORGANIZATION IS SEQUENTIAL
+               ACCESS MODE IS SEQUENTIAL
+               FILE STATUS IS WS-AUDIT-INPUT-STATUS.
+
+
+Preprocessed contents:
+Parse error at line 3:
+
+    1:  IDENTIFICATION DIVISION .
+    2:  PROGRAM-ID . AUDITTRAIL .
+    3:  ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** **
+       ^
+
+
+01:31:10.865 ERROR Unable to parse COBOL source file : /Users/wenhan.shi/work/Cobol/programs/RPGEN001.cbl at line 3
+
+Original contents starting from line 1 till line 23:
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. RPGEN001.
+      ******************************************************************
+      * PROGRAM NAME: RPGEN001                                         *
+      * DESCRIPTION:  COMPREHENSIVE REPORTING SYSTEM                   *
+      *               GENERATES VARIOUS BUSINESS REPORTS               *
+      * AUTHOR:       COBOL DEVELOPMENT TEAM                           *
+      * DATE WRITTEN: 2025-12-09                                       *
+      * VERSION:      1.0.0                                            *
+      ******************************************************************
+
+       ENVIRONMENT DIVISION.
+       CONFIGURATION SECTION.
+       SOURCE-COMPUTER. IBM-AS400.
+       OBJECT-COMPUTER. IBM-AS400.
+
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT CUSTOMER-INPUT-FILE
+               ASSIGN TO "CUSTIN"
+               ORGANIZATION IS INDEXED
+               ACCESS MODE IS SEQUENTIAL
+               RECORD KEY IS CUST-ID
+
+
+Preprocessed contents:
+Parse error at line 3:
+
+    1:  IDENTIFICATION DIVISION .
+    2:  PROGRAM-ID . RPGEN001 .
+    3:  ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** **
+       ^
+
+
+01:31:10.879 ERROR Unable to parse COBOL source file : /Users/wenhan.shi/work/Cobol/programs/ACCTPROC.cbl at line 3
+
+Original contents starting from line 1 till line 23:
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. ACCTPROC.
+      ******************************************************************
+      * PROGRAM NAME: ACCTPROC                                         *
+      * DESCRIPTION:  ACCOUNT PROCESSING SYSTEM                        *
+      *               HANDLES ACCOUNT TRANSACTIONS AND BALANCING       *
+      * AUTHOR:       COBOL DEVELOPMENT TEAM                           *
+      * DATE WRITTEN: 2025-12-09                                       *
+      * VERSION:      1.0.0                                            *
+      ******************************************************************
+
+       ENVIRONMENT DIVISION.
+       CONFIGURATION SECTION.
+       SOURCE-COMPUTER. IBM-AS400.
+       OBJECT-COMPUTER. IBM-AS400.
+
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT ACCOUNT-MASTER-FILE
+               ASSIGN TO "ACCTMAS"
+               ORGANIZATION IS INDEXED
+               ACCESS MODE IS DYNAMIC
+               RECORD KEY IS ACCT-NUMBER
+
+
+Preprocessed contents:
+Parse error at line 3:
+
+    1:  IDENTIFICATION DIVISION .
+    2:  PROGRAM-ID . ACCTPROC .
+    3:  ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** **
+       ^
+
+
+01:31:10.896 ERROR Unable to parse COBOL source file : /Users/wenhan.shi/work/Cobol/programs/DATAVAL.cbl at line 3
+
+Original contents starting from line 1 till line 23:
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. DATAVAL.
+      ******************************************************************
+      * PROGRAM NAME: DATAVAL                                          *
+      * DESCRIPTION:  DATA VALIDATION AND QUALITY ASSURANCE SYSTEM     *
+      *               VALIDATES CUSTOMER AND ACCOUNT DATA              *
+      * AUTHOR:       COBOL DEVELOPMENT TEAM                           *
+      * DATE WRITTEN: 2025-12-09                                       *
+      * VERSION:      1.0.0                                            *
+      ******************************************************************
+
+       ENVIRONMENT DIVISION.
+       CONFIGURATION SECTION.
+       SOURCE-COMPUTER. IBM-AS400.
+       OBJECT-COMPUTER. IBM-AS400.
+
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT CUSTOMER-INPUT
+               ASSIGN TO "CUSTIN"
+               ORGANIZATION IS INDEXED
+               ACCESS MODE IS SEQUENTIAL
+               RECORD KEY IS CUST-ID
+
+
+Preprocessed contents:
+Parse error at line 3:
+
+    1:  IDENTIFICATION DIVISION .
+    2:  PROGRAM-ID . DATAVAL .
+    3:  ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** **
+       ^
+
+
+01:31:10.908 ERROR Unable to parse COBOL source file : /Users/wenhan.shi/work/Cobol/programs/DATAMIGR.cbl at line 3
+
+Original contents starting from line 1 till line 23:
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. DATAMIGR.
+      ******************************************************************
+      * PROGRAM NAME: DATAMIGR                                         *
+      * DESCRIPTION:  DATA MIGRATION AND CONVERSION UTILITY            *
+      *               MIGRATES DATA BETWEEN SYSTEMS AND FORMATS        *
+      * AUTHOR:       COBOL DEVELOPMENT TEAM                           *
+      * DATE WRITTEN: 2025-12-09                                       *
+      * VERSION:      1.0.0                                            *
+      ******************************************************************
+
+       ENVIRONMENT DIVISION.
+       CONFIGURATION SECTION.
+       SOURCE-COMPUTER. IBM-AS400.
+       OBJECT-COMPUTER. IBM-AS400.
+
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT LEGACY-CUSTOMER-FILE
+               ASSIGN TO "LEGCUST"
+               ORGANIZATION IS SEQUENTIAL
+               ACCESS MODE IS SEQUENTIAL
+               FILE STATUS IS WS-LEGACY-CUST-STATUS.
+
+
+Preprocessed contents:
+Parse error at line 3:
+
+    1:  IDENTIFICATION DIVISION .
+    2:  PROGRAM-ID . DATAMIGR .
+    3:  ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** **
+       ^
+
+
+01:31:10.917 ERROR Unable to parse COBOL source file : /Users/wenhan.shi/work/Cobol/programs/CUSTMGMT.cbl at line 3
+
+Original contents starting from line 1 till line 23:
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. CUSTMGMT.
+      ******************************************************************
+      * PROGRAM NAME: CUSTMGMT                                         *
+      * DESCRIPTION:  CUSTOMER MANAGEMENT SYSTEM                       *
+      *               HANDLES CUSTOMER RECORD MAINTENANCE              *
+      * AUTHOR:       COBOL DEVELOPMENT TEAM                           *
+      * DATE WRITTEN: 2025-12-09                                       *
+      * VERSION:      1.0.0                                            *
+      ******************************************************************
+
+       ENVIRONMENT DIVISION.
+       CONFIGURATION SECTION.
+       SOURCE-COMPUTER. IBM-AS400.
+       OBJECT-COMPUTER. IBM-AS400.
+
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT CUSTOMER-FILE
+               ASSIGN TO "CUSTMAS"
+               ORGANIZATION IS INDEXED
+               ACCESS MODE IS DYNAMIC
+               RECORD KEY IS CUST-ID
+
+
+Preprocessed contents:
+Parse error at line 3:
+
+    1:  IDENTIFICATION DIVISION .
+    2:  PROGRAM-ID . CUSTMGMT .
+    3:  ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** **
+       ^
+
+
+01:31:10.919 ERROR Unable to parse COBOL source file : /Users/wenhan.shi/work/Cobol/sonar-scanner.properties at line 2
+
+Original contents starting from line 1 till line 22:
+# project key (SonarQubeで作成したプロジェクトキー)
+sonar.projectKey=sonar-cobol
+# project name (SonarQubeに表示されるプロジェクト名)
+sonar.projectName=Sonar Cobol scan test
+# version (任意)
+sonar.projectVersion=1.0
+
+sonar.cobol.dialect=microfocus-cobol
+#sonar.cobol.dialect=microfocus-acucobol-gt-cobol
+
+# 言語 (例: java, csharp, js, pythonなど)
+sonar.lang.patterns.cobol:
+sonar.lang.patterns.cobol=**/*
+
+# 解析対象のソースコードディレクトリ（カレントディレクトリからの相対パス）
+#sonar.sources=.
+#sonar.cobol.file.suffixes=.scob
+#sonar.cobol.file.suffixes=.cob
+#sonar.cobol.file.suffixes=.col //NG
+
+#NG
+#sonar.sources=cobol,copy1,commonCopy
+
+
+Preprocessed contents:
+Parse error at line 2:
+
+    2:  SONAR . PROJECTKEY = SONAR-COBOL
+       ^
+    4:  SONAR . PROJECTNAME = SONAR COBOL SCAN TEST
+    6:  SONAR . PROJECTVERSION = 1.0
+    8:  SONAR . COBOL . DIALECT = MICROFOCUS-COBOL
+   12:  SONAR . LANG . PATTERNS
+
+
+01:31:10.932 ERROR Unable to parse COBOL source file : /Users/wenhan.shi/work/Cobol/programs/MONTHEND.cbl at line 3
+
+Original contents starting from line 1 till line 23:
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. MONTHEND.
+      ******************************************************************
+      * PROGRAM NAME: MONTHEND                                         *
+      * DESCRIPTION:  MONTH-END PROCESSING SYSTEM                      *
+      *               HANDLES ALL MONTH-END CLOSING ACTIVITIES         *
+      * AUTHOR:       COBOL DEVELOPMENT TEAM                           *
+      * DATE WRITTEN: 2025-12-09                                       *
+      * VERSION:      1.0.0                                            *
+      ******************************************************************
+
+       ENVIRONMENT DIVISION.
+       CONFIGURATION SECTION.
+       SOURCE-COMPUTER. IBM-AS400.
+       OBJECT-COMPUTER. IBM-AS400.
+
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT ACCOUNT-MASTER
+               ASSIGN TO "ACCTMAS"
+               ORGANIZATION IS INDEXED
+               ACCESS MODE IS DYNAMIC
+               RECORD KEY IS ACCT-NUMBER
+
+
+Preprocessed contents:
+Parse error at line 3:
+
+    1:  IDENTIFICATION DIVISION .
+    2:  PROGRAM-ID . MONTHEND .
+    3:  ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** **
+       ^
+
+
+01:31:10.933 ERROR Unable to parse COBOL source file : /Users/wenhan.shi/work/Cobol/readme.txt at line 1
+
+Original contents starting from line 1 till line 19:
+Successfully created a comprehensive NetCobol-style COBOL project with:
+
+10,191 total lines of code (exceeding the 10,000 line target)
+15 files: 3 copybooks + 12 COBOL programs
+Project location: /Users/wenhan.shi/work/Cobol
+The project includes diverse business logic covering:
+
+Customer/account management
+Transaction processing
+Batch operations
+Reporting systems
+File utilities
+Month-end closing
+Loan servicing
+Data validation
+Reconciliation
+Audit trails
+Risk assessment
+Data migration
+
+
+Preprocessed contents:
+Parse error at line 1:
+
+    1:  SUCCESSFULLY CREATED A COMPREHENSIVE NETCOBOL-STYLE COBOL PROJECT WITH :
+       ^
+    3:  10,191 TOTAL LINES OF CODE ( EXCEEDING THE 10,000 LINE TARGET )
+    4:  15 FILES : 3 COPYBOOKS + 12 COBOL PROGRAMS
+
+
+01:31:10.939 ERROR Unable to parse COBOL source file : /Users/wenhan.shi/work/Cobol/programs/BATCHTRN.cbl at line 3
+
+Original contents starting from line 1 till line 23:
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. BATCHTRN.
+      ******************************************************************
+      * PROGRAM NAME: BATCHTRN                                         *
+      * DESCRIPTION:  BATCH TRANSACTION PROCESSING SYSTEM              *
+      *               PROCESSES DAILY TRANSACTION BATCHES              *
+      * AUTHOR:       COBOL DEVELOPMENT TEAM                           *
+      * DATE WRITTEN: 2025-12-09                                       *
+      * VERSION:      1.0.0                                            *
+      ******************************************************************
+
+       ENVIRONMENT DIVISION.
+       CONFIGURATION SECTION.
+       SOURCE-COMPUTER. IBM-AS400.
+       OBJECT-COMPUTER. IBM-AS400.
+
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT BATCH-INPUT-FILE
+               ASSIGN TO "BATCHIN"
+               ORGANIZATION IS SEQUENTIAL
+               ACCESS MODE IS SEQUENTIAL
+               FILE STATUS IS WS-BATCH-INPUT-STATUS.
+
+
+Preprocessed contents:
+Parse error at line 3:
+
+    1:  IDENTIFICATION DIVISION .
+    2:  PROGRAM-ID . BATCHTRN .
+    3:  ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** **
+       ^
+
+
+01:31:10.945 ERROR Unable to parse COBOL source file : /Users/wenhan.shi/work/Cobol/programs/LOANPROC.cbl at line 3
+
+Original contents starting from line 1 till line 23:
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. LOANPROC.
+      ******************************************************************
+      * PROGRAM NAME: LOANPROC                                         *
+      * DESCRIPTION:  LOAN PROCESSING AND SERVICING SYSTEM             *
+      *               HANDLES LOAN ORIGINATION, PAYMENT, AND SERVICING *
+      * AUTHOR:       COBOL DEVELOPMENT TEAM                           *
+      * DATE WRITTEN: 2025-12-09                                       *
+      * VERSION:      1.0.0                                            *
+      ******************************************************************
+
+       ENVIRONMENT DIVISION.
+       CONFIGURATION SECTION.
+       SOURCE-COMPUTER. IBM-AS400.
+       OBJECT-COMPUTER. IBM-AS400.
+
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT LOAN-MASTER-FILE
+               ASSIGN TO "LOANMAS"
+               ORGANIZATION IS INDEXED
+               ACCESS MODE IS DYNAMIC
+               RECORD KEY IS LOAN-ACCOUNT-NUM
+
+
+Preprocessed contents:
+Parse error at line 3:
+
+    1:  IDENTIFICATION DIVISION .
+    2:  PROGRAM-ID . LOANPROC .
+    3:  ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** **
+       ^
+
+
+01:31:10.952 ERROR Unable to parse COBOL source file : /Users/wenhan.shi/work/Cobol/programs/FILEUTIL.cbl at line 3
+
+Original contents starting from line 1 till line 23:
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. FILEUTIL.
+      ******************************************************************
+      * PROGRAM NAME: FILEUTIL                                         *
+      * DESCRIPTION:  FILE UTILITY AND MAINTENANCE PROGRAM             *
+      *               PROVIDES FILE BACKUP, RESTORE, AND MAINTENANCE   *
+      * AUTHOR:       COBOL DEVELOPMENT TEAM                           *
+      * DATE WRITTEN: 2025-12-09                                       *
+      * VERSION:      1.0.0                                            *
+      ******************************************************************
+
+       ENVIRONMENT DIVISION.
+       CONFIGURATION SECTION.
+       SOURCE-COMPUTER. IBM-AS400.
+       OBJECT-COMPUTER. IBM-AS400.
+
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT SOURCE-FILE
+               ASSIGN TO DYNAM-SOURCE-FILE-NAME
+               ORGANIZATION IS INDEXED
+               ACCESS MODE IS DYNAMIC
+               RECORD KEY IS SOURCE-KEY
+
+
+Preprocessed contents:
+Parse error at line 3:
+
+    1:  IDENTIFICATION DIVISION .
+    2:  PROGRAM-ID . FILEUTIL .
+    3:  ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** **
+       ^
+
+
+01:31:10.961 ERROR Unable to parse COBOL source file : /Users/wenhan.shi/work/Cobol/programs/RISKASSESS.cbl at line 3
+
+Original contents starting from line 1 till line 23:
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. RISKASSESS.
+      ******************************************************************
+      * PROGRAM NAME: RISKASSESS                                       *
+      * DESCRIPTION:  RISK ASSESSMENT AND CREDIT ANALYSIS SYSTEM       *
+      *               EVALUATES CUSTOMER RISK AND CREDIT WORTHINESS    *
+      * AUTHOR:       COBOL DEVELOPMENT TEAM                           *
+      * DATE WRITTEN: 2025-12-09                                       *
+      * VERSION:      1.0.0                                            *
+      ******************************************************************
+
+       ENVIRONMENT DIVISION.
+       CONFIGURATION SECTION.
+       SOURCE-COMPUTER. IBM-AS400.
+       OBJECT-COMPUTER. IBM-AS400.
+
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT CUSTOMER-MASTER
+               ASSIGN TO "CUSTMAS"
+               ORGANIZATION IS INDEXED
+               ACCESS MODE IS DYNAMIC
+               RECORD KEY IS CUST-ID
+
+
+Preprocessed contents:
+Parse error at line 3:
+
+    1:  IDENTIFICATION DIVISION .
+    2:  PROGRAM-ID . RISKASSESS .
+    3:  ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** **
+       ^
+
+
+01:31:10.967 ERROR Unable to parse COBOL source file : /Users/wenhan.shi/work/Cobol/programs/RECONCILE.cbl at line 3
+
+Original contents starting from line 1 till line 23:
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. RECONCILE.
+      ******************************************************************
+      * PROGRAM NAME: RECONCILE                                        *
+      * DESCRIPTION:  ACCOUNT RECONCILIATION AND BALANCING SYSTEM      *
+      *               RECONCILES TRANSACTIONS WITH ACCOUNT BALANCES    *
+      * AUTHOR:       COBOL DEVELOPMENT TEAM                           *
+      * DATE WRITTEN: 2025-12-09                                       *
+      * VERSION:      1.0.0                                            *
+      ******************************************************************
+
+       ENVIRONMENT DIVISION.
+       CONFIGURATION SECTION.
+       SOURCE-COMPUTER. IBM-AS400.
+       OBJECT-COMPUTER. IBM-AS400.
+
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT ACCOUNT-MASTER
+               ASSIGN TO "ACCTMAS"
+               ORGANIZATION IS INDEXED
+               ACCESS MODE IS DYNAMIC
+               RECORD KEY IS ACCT-NUMBER
+
+
+Preprocessed contents:
+Parse error at line 3:
+
+    1:  IDENTIFICATION DIVISION .
+    2:  PROGRAM-ID . RECONCILE .
+    3:  ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** **
+       ^
+
+
+01:31:10.969 INFO  14/14 source files have been analyzed
+01:31:10.969 INFO  Analysis time: 203ms
+01:31:10.969 INFO  17 source files to be highlighted and measured
+01:31:11.109 INFO  17/17 source files have been highlighted and measured
+01:31:11.109 INFO  Decoration time: 139ms
+01:31:11.110 INFO  Cache: 0/14 hits, 0/17 decorator hits, 351439 bytes
+01:31:11.110 INFO  Sensor CobolSquidSensor [cobol] (done) | time=344ms
+01:31:11.110 INFO  Sensor JaCoCo XML Report Importer [jacoco]
+01:31:11.110 INFO  'sonar.coverage.jacoco.xmlReportPaths' is not defined. Using default locations: target/site/jacoco/jacoco.xml,target/site/jacoco-it/jacoco.xml,build/reports/jacoco/test/jacocoTestReport.xml
+01:31:11.111 INFO  No report imported, no coverage information will be imported by JaCoCo XML Report Importer
+01:31:11.111 INFO  Sensor JaCoCo XML Report Importer [jacoco] (done) | time=1ms
+01:31:11.111 INFO  Sensor IaC GitHub Actions Sensor [iacenterprise]
+01:31:11.111 INFO  There are no files to be analyzed for the GitHub Actions language
+01:31:11.111 INFO  Sensor IaC GitHub Actions Sensor [iacenterprise] (done) | time=0ms
+01:31:11.111 INFO  Sensor IaC Docker Sensor [iac]
+01:31:11.112 INFO  There are no files to be analyzed for the Docker language
+01:31:11.112 INFO  Sensor IaC Docker Sensor [iac] (done) | time=1ms
+01:31:11.112 INFO  Sensor IaC hadolint report Sensor [iac]
+01:31:11.112 INFO  Sensor IaC hadolint report Sensor [iac] (done) | time=0ms
+01:31:11.112 INFO  Sensor Java Config Sensor [iac]
+01:31:11.114 INFO  There are no files to be analyzed for the Java language
+01:31:11.114 INFO  Sensor Java Config Sensor [iac] (done) | time=2ms
+01:31:11.114 INFO  Sensor EnterpriseTextAndSecretsSensor [textenterprise]
+01:31:11.119 INFO  Available processors: 14
+01:31:11.119 INFO  Using 14 threads for analysis.
+01:31:11.306 INFO  The property "sonar.tests" is not set. To improve the analysis accuracy, we categorize a file as a test file if any of the following is true:
+  * The filename starts with "test"
+  * The filename contains "test." or "tests."
+  * Any directory in the file path is named: "doc", "docs", "test" or "tests"
+  * Any directory in the file path has a name ending in "test" or "tests"
+
+01:31:11.333 INFO  Start fetching files for the text and secrets analysis
+01:31:11.364 INFO  Using Git CLI to retrieve untracked files
+01:31:11.394 WARN  Retrieving only language associated files, make sure to run the analysis inside a git repository to make use of inclusions specified via "sonar.text.inclusions"
+01:31:11.395 INFO  Starting the text and secrets analysis
+01:31:11.395 INFO  17 source files to be analyzed for the text and secrets analysis
+01:31:11.479 INFO  17/17 source files have been analyzed for the text and secrets analysis
+01:31:11.480 INFO  Start fetching files for the binary file analysis
+01:31:11.480 INFO  There are no files to be analyzed for the binary file analysis
+01:31:11.480 INFO  Sensor EnterpriseTextAndSecretsSensor [textenterprise] (done) | time=366ms
+01:31:11.481 INFO  ------------- Run sensors on project
+01:31:11.524 INFO  Sensor Zero Coverage Sensor
+01:31:11.524 INFO  Sensor Zero Coverage Sensor (done) | time=1ms
+01:31:11.524 INFO  ------------- Gather SCA dependencies on project
+01:31:11.525 INFO  Checking for latest CLI
+01:31:11.526 INFO  Requesting CLI for OS mac and arch aarch64
+01:31:12.460 INFO  Collecting manifests for the dependency analysis...
+01:31:12.467 INFO  Running command: [/Users/wenhan.shi/.sonar/cache/b90a8ecaffca9b5d39a62808472483c888a86468ffc175a771e6dbf9b10fc73b/tidelift, projects, save-lockfiles, --xz, --xz-filename, /Users/wenhan.shi/work/Cobol/.scannerwork/dependency-files.tar.xz, --directory, /Users/wenhan.shi/work/Cobol, --recursive, --exclude, .scannerwork/**]
+01:31:12.468 INFO  Environment properties: {TIDELIFT_ALLOW_MANIFEST_FAILURES=1, TIDELIFT_ENABLED=true, TIDELIFT_CLI_INSIDE_SCANNER_ENGINE=1, TIDELIFT_FEATURE_ENABLED=true, TIDELIFT_SKIP_UPDATE_CHECK=1, TIDELIFT_CLI_SQ_SERVER_VERSION=2025.5.0.113872}
+01:31:12.498 INFO  Found 0 file(s)
+01:31:12.498 INFO  Finished creating "/Users/wenhan.shi/work/Cobol/.scannerwork/dependency-files.tar.xz" with 0 file(s) (76 bytes)
+01:31:12.528 INFO  Generated manifests archive file: dependency-files.tar.xz
+01:31:12.531 INFO  Load SCA project dependencies (done) | time=1006ms
+01:31:12.532 INFO  SCM Publisher No SCM system was detected. You can use the 'sonar.scm.provider' property to explicitly specify it.
+01:31:12.537 INFO  CPD Executor 5 files had no CPD blocks
+01:31:12.538 INFO  CPD Executor Calculating CPD for 12 files
+01:31:12.546 INFO  CPD Executor CPD calculation finished (done) | time=9ms
+01:31:12.601 INFO  Analysis report generated in 52ms, dir size=1.4 MB
+01:31:12.645 INFO  Analysis report compressed in 43ms, zip size=429.3 kB
+01:31:12.674 INFO  Analysis report uploaded in 30ms
+01:31:12.675 INFO  ANALYSIS SUCCESSFUL, you can find the results at: https://wenhan.ngrok.dev/dashboard?id=cobol-localscan
+01:31:12.675 INFO  Note that you will be able to access the updated dashboard once the server has processed the submitted analysis report
+01:31:12.675 INFO  More about the report processing at https://wenhan.ngrok.dev/api/ce/task?id=93da6b46-4a95-45bf-aec4-37b2957e0d4e
+01:31:12.691 INFO  Analysis total time: 2.526 s
+01:31:12.691 INFO  SonarScanner Engine completed successfully
+01:31:12.720 INFO  EXECUTION SUCCESS
+01:31:12.721 INFO  Total time: 5.066s
+❯
+❯ sonar-scanner -Dproject.settings=./sonar-scanner.properties
+01:32:21.298 INFO  Scanner configuration file: /opt/homebrew/Cellar/sonar-scanner/8.0.1.6346/libexec/conf/sonar-scanner.properties
+01:32:21.299 INFO  Project root configuration file: /Users/wenhan.shi/work/Cobol/./sonar-scanner.properties
+01:32:21.306 INFO  SonarScanner CLI 8.0.1.6346
+01:32:21.307 INFO  Mac OS X 26.1 aarch64
+01:32:22.368 INFO  Communicating with SonarQube Server 2025.5.0.113872
+01:32:22.368 INFO  JRE provisioning: os[macos], arch[arm64]
+01:32:22.556 INFO  Starting SonarScanner Engine...
+01:32:22.556 INFO  Java 17.0.13 Eclipse Adoptium (64-bit)
+01:32:23.679 INFO  Load global settings
+01:32:23.718 INFO  Load global settings (done) | time=39ms
+01:32:23.719 INFO  Server id: 43EE9885-AZkY0J7dVCyR_wz9hy3I
+01:32:23.723 INFO  Loading required plugins
+01:32:23.723 INFO  Load plugins index
+01:32:23.731 INFO  Load plugins index (done) | time=8ms
+01:32:23.731 INFO  Load/download plugins
+01:32:23.762 INFO  Load/download plugins (done) | time=31ms
+01:32:23.789 INFO  Loaded core extensions: developer-scanner, server-common
+01:32:23.878 INFO  Process project properties
+01:32:23.883 INFO  Process project properties (done) | time=5ms
+01:32:23.888 INFO  Project key: cobol-localscan
+01:32:23.888 INFO  Base dir: /Users/wenhan.shi/work/Cobol
+01:32:23.888 INFO  Working dir: /Users/wenhan.shi/work/Cobol/.scannerwork
+01:32:23.892 INFO  Load project settings for component key: 'cobol-localscan'
+01:32:23.904 INFO  Load project settings for component key: 'cobol-localscan' (done) | time=12ms
+01:32:23.913 INFO  Load project branches
+01:32:23.919 INFO  Load project branches (done) | time=6ms
+01:32:23.919 INFO  Load branch configuration
+01:32:23.920 INFO  Load branch configuration (done) | time=1ms
+01:32:23.924 INFO  Load quality profiles
+01:32:23.953 INFO  Load quality profiles (done) | time=29ms
+01:32:23.963 WARN  SCM provider autodetection failed. Please use "sonar.scm.provider" to define SCM of your project, or disable the SCM Sensor in the project settings.
+01:32:23.964 INFO  Load active rules
+01:32:24.086 INFO  Load active rules (done) | time=122ms
+01:32:24.088 INFO  Load analysis cache
+01:32:24.099 INFO  Load analysis cache | time=11ms
+01:32:24.142 INFO  Preprocessing files...
+01:32:24.159 INFO  1 language detected in 17 preprocessed files (done) | time=17ms
+01:32:24.160 INFO  Loading plugins for detected languages
+01:32:24.160 INFO  Load/download plugins
+01:32:24.166 INFO  Load/download plugins (done) | time=6ms
+01:32:24.200 INFO  Load project repositories
+01:32:24.230 INFO  Load project repositories (done) | time=30ms
+01:32:24.235 INFO  Indexing files...
+01:32:24.235 INFO  Project configuration:
+01:32:24.238 INFO  17 files indexed (done) | time=4ms
+01:32:24.238 INFO  Quality profile for cobol: Sonar way
+01:32:24.238 INFO  ------------- Run sensors on module Sonar Cobol scan test
+01:32:24.253 INFO  Load metrics repository
+01:32:24.260 INFO  Load metrics repository (done) | time=7ms
+01:32:24.383 INFO  Sensor CobolSquidSensor [cobol]
+01:32:24.386 INFO  About to analyse COBOL Programs using 'microfocus-cobol' dialect and 'variable' source code format.
+01:32:24.389 INFO  Loading cache from: server
+01:32:24.390 INFO  Existing cache invalidated and deleted, change detected in the analysis configuration
+01:32:24.411 INFO  14 source files to be analyzed
+01:32:24.602 ERROR Unable to parse COBOL source file : /Users/wenhan.shi/work/Cobol/programs/DATAVAL.cbl at line 521
+
+Original contents starting from line 501 till line 541:
+               PERFORM 2261-CHECK-EMAIL-VALIDITY
+               IF WS-EMAIL-IS-INVALID
+                   MOVE 'C' TO ERR-RECORD-TYPE
+                   MOVE CUST-ID TO ERR-RECORD-KEY
+                   MOVE 'EMAIL' TO ERR-FIELD-NAME
+                   MOVE '1011' TO ERR-ERROR-CODE
+                   SET ERR-MINOR TO TRUE
+                   MOVE 'INVALID EMAIL ADDRESS'
+                       TO ERR-ERROR-DESCRIPTION
+                   MOVE CUST-EMAIL TO ERR-CURRENT-VALUE
+                   PERFORM 2900-WRITE-ERROR-DETAIL
+                   ADD 1 TO WS-MINOR-ERRORS
+                   ADD 1 TO WS-EMAIL-ERRORS
+               END-IF
+           END-IF
+           .
+
+       2261-CHECK-EMAIL-VALIDITY.
+           SET WS-EMAIL-IS-VALID TO TRUE
+
+           IF WS-EMAIL-WORK NOT CONTAINS '@'
+               SET WS-EMAIL-IS-INVALID TO TRUE
+           END-IF
+
+           IF WS-EMAIL-WORK NOT CONTAINS '.'
+               SET WS-EMAIL-IS-INVALID TO TRUE
+           END-IF
+           .
+
+       2270-VALIDATE-CUSTOMER-CREDIT-INFO.
+           IF CUST-CREDIT-LIMIT < ZERO
+               MOVE 'C' TO ERR-RECORD-TYPE
+               MOVE CUST-ID TO ERR-RECORD-KEY
+               MOVE 'CREDIT-LIMIT' TO ERR-FIELD-NAME
+               MOVE '1012' TO ERR-ERROR-CODE
+               SET ERR-MAJOR TO TRUE
+               MOVE 'CREDIT LIMIT CANNOT BE NEGATIVE'
+                   TO ERR-ERROR-DESCRIPTION
+               PERFORM 2900-WRITE-ERROR-DETAIL
+               SET WS-INVALID-DATA TO TRUE
+               ADD 1 TO WS-MAJOR-ERRORS
+
+
+Preprocessed contents:
+Parse error at line 521:
+
+  508:  MOVE 'INVALID EMAIL ADDRESS'
+  509:  TO ERR-ERROR-DESCRIPTION
+  510:  MOVE CUST-EMAIL TO ERR-CURRENT-VALUE
+  511:  PERFORM 2900-WRITE-ERROR-DETAIL
+  512:  ADD 1 TO WS-MINOR-ERRORS
+  513:  ADD 1 TO WS-EMAIL-ERRORS
+  514:  END-IF
+  515:  END-IF
+  516:  .
+  518:  2261-CHECK-EMAIL-VALIDITY .
+  519:  SET WS-EMAIL-IS-VALID TO TRUE
+  521:  IF WS-EMAIL-WORK NOT CONTAINS '@'
+                            ^
+  522:  SET WS-EMAIL-IS-INVALID TO TRUE
+  523:  END-IF
+  525:  IF WS-EMAIL-WORK NOT CONTAINS '.'
+  526:  SET WS-EMAIL-IS-INVALID TO TRUE
+  527:  END-IF
+  528:  .
+  530:  2270-VALIDATE-CUSTOMER-CREDIT-INFO .
+  531:  IF CUST-CREDIT-LIMIT < ZERO
+  532:  MOVE 'C' TO ERR-RECORD-TYPE
+  533:  MOVE CUST-ID
+
+
+01:32:24.636 ERROR Unable to parse COBOL source file : /Users/wenhan.shi/work/Cobol/programs/CUSTMGMT.cbl at line 412
+
+Original contents starting from line 392 till line 432:
+               SET WS-INVALID-DATA TO TRUE
+               MOVE 'INVALID BIRTH MONTH' TO WS-ERROR-TEXT
+               PERFORM 2700-WRITE-ERROR
+           END-IF
+
+           IF WS-BIRTH-DAY < 1 OR WS-BIRTH-DAY > 31
+               SET WS-INVALID-DATA TO TRUE
+               MOVE 'INVALID BIRTH DAY' TO WS-ERROR-TEXT
+               PERFORM 2700-WRITE-ERROR
+           END-IF
+
+           COMPUTE WS-AGE = WS-CURR-YEAR - WS-BIRTH-YEAR
+           IF WS-AGE < WS-MIN-AGE OR WS-AGE > WS-MAX-AGE
+               SET WS-INVALID-DATA TO TRUE
+               MOVE 'AGE OUT OF ACCEPTABLE RANGE' TO WS-ERROR-TEXT
+               PERFORM 2700-WRITE-ERROR
+           END-IF
+           .
+
+       2220-VALIDATE-EMAIL.
+           IF TRAN-EMAIL NOT CONTAINS '@'
+               SET WS-INVALID-DATA TO TRUE
+               MOVE 'INVALID EMAIL FORMAT' TO WS-ERROR-TEXT
+               PERFORM 2700-WRITE-ERROR
+           END-IF
+           .
+
+       2300-PROCESS-ADD.
+           MOVE TRAN-CUST-ID TO CUST-ID
+
+           READ CUSTOMER-FILE
+               INVALID KEY
+                   PERFORM 2310-ADD-CUSTOMER-RECORD
+               NOT INVALID KEY
+                   MOVE 'CUSTOMER ALREADY EXISTS' TO WS-ERROR-TEXT
+                   ADD 1 TO WS-ADD-ERROR-COUNT
+                   PERFORM 2700-WRITE-ERROR
+           END-READ
+           .
+
+       2310-ADD-CUSTOMER-RECORD.
+
+
+Preprocessed contents:
+Parse error at line 412:
+
+  403:  WS-AGE = WS-CURR-YEAR - WS-BIRTH-YEAR
+  404:  IF WS-AGE < WS-MIN-AGE OR WS-AGE > WS-MAX-AGE
+  405:  SET WS-INVALID-DATA TO TRUE
+  406:  MOVE 'AGE OUT OF ACCEPTABLE RANGE' TO WS-ERROR-TEXT
+  407:  PERFORM 2700-WRITE-ERROR
+  408:  END-IF
+  409:  .
+  411:  2220-VALIDATE-EMAIL .
+  412:  IF TRAN-EMAIL NOT CONTAINS '@'
+                         ^
+  413:  SET WS-INVALID-DATA TO TRUE
+  414:  MOVE 'INVALID EMAIL FORMAT' TO WS-ERROR-TEXT
+  415:  PERFORM 2700-WRITE-ERROR
+  416:  END-IF
+  417:  .
+  419:  2300-PROCESS-ADD .
+  420:  MOVE TRAN-CUST-ID TO CUST-ID
+  422:  READ CUSTOMER-FILE
+  423:  INVALID KEY
+  424:  PERFORM 2310-ADD-CUSTOMER-RECORD
+  425:  NOT INVALID KEY
+  426:  MOVE
+
+
+01:32:24.667 ERROR Unable to parse COBOL source file : /Users/wenhan.shi/work/Cobol/readme.txt at line 3
+
+Original contents starting from line 1 till line 19:
+Successfully created a comprehensive NetCobol-style COBOL project with:
+
+10,191 total lines of code (exceeding the 10,000 line target)
+15 files: 3 copybooks + 12 COBOL programs
+Project location: /Users/wenhan.shi/work/Cobol
+The project includes diverse business logic covering:
+
+Customer/account management
+Transaction processing
+Batch operations
+Reporting systems
+File utilities
+Month-end closing
+Loan servicing
+Data validation
+Reconciliation
+Audit trails
+Risk assessment
+Data migration
+
+
+Preprocessed contents:
+Parse error at line 3:
+
+    3:  TOTAL LINES OF CODE ( EXCEEDING THE 10,000 LINE TARGET )
+       ^
+   19:  EOF
+
+
+01:32:24.740 ERROR Unable to parse COBOL source file : /Users/wenhan.shi/work/Cobol/programs/RISKASSESS.cbl at line 287
+
+Original contents starting from line 267 till line 307:
+
+       01  WS-REPORT-HEADERS.
+           05  WS-RISK-HEADER1.
+               10  FILLER                  PIC X(55) VALUE
+                   '*** RISK ASSESSMENT ANALYSIS REPORT ***'.
+               10  FILLER                  PIC X(77) VALUE SPACES.
+           05  WS-RISK-HEADER2.
+               10  FILLER                  PIC X(20) VALUE 'ASSESSMENT DATE: '.
+               10  WS-REPORT-DATE          PIC 99/99/9999.
+               10  FILLER                  PIC X(100) VALUE SPACES.
+
+       01  WS-DETAIL-LINE.
+           05  DL-CUST-ID                  PIC Z(9)9.
+           05  FILLER                      PIC X(02) VALUE SPACES.
+           05  DL-RISK-SCORE               PIC ZZ9.
+           05  FILLER                      PIC X(02) VALUE SPACES.
+           05  DL-RISK-CATEGORY            PIC X(08).
+           05  FILLER                      PIC X(02) VALUE SPACES.
+           05  DL-CREDIT-SCORE             PIC ZZ9.
+           05  FILLER                      PIC X(02) VALUE SPACES.
+           05  DL-UTILIZATION              PIC ZZ9%.
+           05  FILLER                      PIC X(02) VALUE SPACES.
+           05  DL-RECOMMENDATION           PIC X(08).
+           05  FILLER                      PIC X(70) VALUE SPACES.
+
+       01  WS-CONSTANTS.
+           05  WS-PROGRAM-ID               PIC X(08) VALUE 'RISKASSESS'.
+           05  WS-VERSION                  PIC X(05) VALUE '1.0.0'.
+           05  WS-MAX-RISK-SCORE           PIC 9(03) VALUE 850.
+           05  WS-MIN-RISK-SCORE           PIC 9(03) VALUE 300.
+
+       PROCEDURE DIVISION.
+
+      ******************************************************************
+      * MAIN PROCESSING SECTION                                        *
+      ******************************************************************
+       0000-MAIN-PROCESS.
+           PERFORM 1000-INITIALIZATION
+           PERFORM 2000-EVALUATE-CUSTOMERS
+           PERFORM 3000-GENERATE-RISK-SCORES
+           PERFORM 4000-IDENTIFY-HIGH-RISK
+
+
+Preprocessed contents:
+Parse error at line 287:
+
+  283:  .
+  284:  05 FILLER PIC X ( 02 ) VALUE SPACES .
+  285:  05 DL-CREDIT-SCORE PIC ZZ9 .
+  286:  05 FILLER PIC X ( 02 ) VALUE SPACES .
+  287:  05 DL-UTILIZATION PIC ZZ9 % .
+                                 ^
+  288:  05 FILLER PIC X ( 02 ) VALUE SPACES .
+  289:  05 DL-RECOMMENDATION PIC X ( 08 ) .
+  290:  05 FILLER PIC X ( 70 ) VALUE SPACES .
+
+
+01:32:24.748 ERROR Unable to parse COBOL source file : /Users/wenhan.shi/work/Cobol/programs/RECONCILE.cbl at line 329
+
+Original contents starting from line 309 till line 349:
+               UNTIL WS-EOF
+
+           DISPLAY 'TRANSACTIONS LOADED: ' WS-TRAN-TABLE-COUNT
+           .
+       2000-EXIT.
+           EXIT.
+
+       2100-READ-TRANSACTION.
+           READ TRANSACTION-FILE
+               AT END
+                   SET WS-EOF TO TRUE
+           END-READ
+           .
+
+       2200-PROCESS-TRANSACTION.
+           ADD 1 TO WS-RECORD-COUNT
+
+           IF TRAN-ACCOUNT-NUM NOT = WS-CURRENT-ACCOUNT
+               IF WS-CURRENT-ACCOUNT NOT = ZERO
+                   PERFORM 2210-SUM MARIZE-ACCOUNT-TRANSACTIONS
+               END-IF
+               MOVE TRAN-ACCOUNT-NUM TO WS-CURRENT-ACCOUNT
+               MOVE ZERO TO WS-TRAN-TABLE-COUNT
+           END-IF
+
+           PERFORM 2220-ADD-TO-TRANSACTION-TABLE
+           PERFORM 2230-ACCUMULATE-TRANSACTION-TOTALS
+
+           PERFORM 2100-READ-TRANSACTION
+           .
+
+       2210-SUMMARIZE-ACCOUNT-TRANSACTIONS.
+           DISPLAY 'SUMMARIZING ACCOUNT: ' WS-CURRENT-ACCOUNT
+           .
+
+       2220-ADD-TO-TRANSACTION-TABLE.
+           IF WS-TRAN-TABLE-COUNT < 1000
+               ADD 1 TO WS-TRAN-TABLE-COUNT
+               SET TRAN-IDX TO WS-TRAN-TABLE-COUNT
+               MOVE TRAN-DATE TO WS-TRAN-DATE(TRAN-IDX)
+               MOVE TRAN-TYPE TO WS-TRAN-TYPE(TRAN-IDX)
+
+
+Preprocessed contents:
+Parse error at line 329:
+
+  316:  .
+  317:  READ TRANSACTION-FILE
+  318:  AT END
+  319:  SET WS-EOF TO TRUE
+  320:  END-READ
+  321:  .
+  323:  2200-PROCESS-TRANSACTION .
+  324:  ADD 1 TO WS-RECORD-COUNT
+  326:  IF TRAN-ACCOUNT-NUM NOT = WS-CURRENT-ACCOUNT
+  327:  IF WS-CURRENT-ACCOUNT NOT = ZERO
+  328:  PERFORM 2210-SUM MARIZE-ACCOUNT-TRANSACTIONS
+  329:  END-IF
+       ^
+  330:  MOVE TRAN-ACCOUNT-NUM TO WS-CURRENT-ACCOUNT
+  331:  MOVE ZERO TO WS-TRAN-TABLE-COUNT
+  332:  END-IF
+  334:  PERFORM 2220-ADD-TO-TRANSACTION-TABLE
+  335:  PERFORM 2230-ACCUMULATE-TRANSACTION-TOTALS
+  337:  PERFORM 2100-READ-TRANSACTION
+  338:  .
+  340:  2210-SUMMARIZE-ACCOUNT-TRANSACTIONS .
+  341:  DISPLAY 'SUMMARIZING ACCOUNT: ' WS-CURRENT-ACCOUNT
+  342:  .
+  344:  2220-ADD-TO-TRANSACTION-TABLE .
+  345:  IF WS-TRAN-TABLE-COUNT < 1000
+  346:  ADD
+
+
+01:32:24.750 INFO  14/14 source files have been analyzed
+01:32:24.770 INFO  Analysis time: 387ms
+01:32:24.771 INFO  17 source files to be highlighted and measured
+01:32:24.885 INFO  17/17 source files have been highlighted and measured
+01:32:24.885 INFO  Decoration time: 115ms
+01:32:24.887 INFO  Cache: 0/14 hits, 0/17 decorator hits, 373654 bytes
+01:32:24.887 INFO  Sensor CobolSquidSensor [cobol] (done) | time=504ms
+01:32:24.887 INFO  Sensor JaCoCo XML Report Importer [jacoco]
+01:32:24.887 INFO  'sonar.coverage.jacoco.xmlReportPaths' is not defined. Using default locations: target/site/jacoco/jacoco.xml,target/site/jacoco-it/jacoco.xml,build/reports/jacoco/test/jacocoTestReport.xml
+01:32:24.888 INFO  No report imported, no coverage information will be imported by JaCoCo XML Report Importer
+01:32:24.888 INFO  Sensor JaCoCo XML Report Importer [jacoco] (done) | time=0ms
+01:32:24.888 INFO  Sensor IaC GitHub Actions Sensor [iacenterprise]
+01:32:24.889 INFO  There are no files to be analyzed for the GitHub Actions language
+01:32:24.889 INFO  Sensor IaC GitHub Actions Sensor [iacenterprise] (done) | time=1ms
+01:32:24.889 INFO  Sensor IaC Docker Sensor [iac]
+01:32:24.889 INFO  There are no files to be analyzed for the Docker language
+01:32:24.889 INFO  Sensor IaC Docker Sensor [iac] (done) | time=1ms
+01:32:24.889 INFO  Sensor IaC hadolint report Sensor [iac]
+01:32:24.889 INFO  Sensor IaC hadolint report Sensor [iac] (done) | time=0ms
+01:32:24.890 INFO  Sensor Java Config Sensor [iac]
+01:32:24.891 INFO  There are no files to be analyzed for the Java language
+01:32:24.891 INFO  Sensor Java Config Sensor [iac] (done) | time=2ms
+01:32:24.891 INFO  Sensor EnterpriseTextAndSecretsSensor [textenterprise]
+01:32:24.896 INFO  Available processors: 14
+01:32:24.896 INFO  Using 14 threads for analysis.
+01:32:25.085 INFO  The property "sonar.tests" is not set. To improve the analysis accuracy, we categorize a file as a test file if any of the following is true:
+  * The filename starts with "test"
+  * The filename contains "test." or "tests."
+  * Any directory in the file path is named: "doc", "docs", "test" or "tests"
+  * Any directory in the file path has a name ending in "test" or "tests"
+
+01:32:25.109 INFO  Start fetching files for the text and secrets analysis
+01:32:25.141 INFO  Using Git CLI to retrieve untracked files
+01:32:25.171 WARN  Retrieving only language associated files, make sure to run the analysis inside a git repository to make use of inclusions specified via "sonar.text.inclusions"
+01:32:25.171 INFO  Starting the text and secrets analysis
+01:32:25.171 INFO  17 source files to be analyzed for the text and secrets analysis
+01:32:25.235 INFO  17/17 source files have been analyzed for the text and secrets analysis
+01:32:25.235 INFO  Start fetching files for the binary file analysis
+01:32:25.235 INFO  There are no files to be analyzed for the binary file analysis
+01:32:25.236 INFO  Sensor EnterpriseTextAndSecretsSensor [textenterprise] (done) | time=345ms
+01:32:25.237 INFO  ------------- Run sensors on project
+01:32:25.281 INFO  Sensor Zero Coverage Sensor
+01:32:25.287 INFO  Sensor Zero Coverage Sensor (done) | time=7ms
+01:32:25.288 INFO  ------------- Gather SCA dependencies on project
+01:32:25.289 INFO  Checking for latest CLI
+01:32:25.290 INFO  Requesting CLI for OS mac and arch aarch64
+01:32:25.449 INFO  Collecting manifests for the dependency analysis...
+01:32:25.454 INFO  Running command: [/Users/wenhan.shi/.sonar/cache/b90a8ecaffca9b5d39a62808472483c888a86468ffc175a771e6dbf9b10fc73b/tidelift, projects, save-lockfiles, --xz, --xz-filename, /Users/wenhan.shi/work/Cobol/.scannerwork/dependency-files.tar.xz, --directory, /Users/wenhan.shi/work/Cobol, --recursive, --exclude, .scannerwork/**]
+01:32:25.454 INFO  Environment properties: {TIDELIFT_ALLOW_MANIFEST_FAILURES=1, TIDELIFT_ENABLED=true, TIDELIFT_CLI_INSIDE_SCANNER_ENGINE=1, TIDELIFT_FEATURE_ENABLED=true, TIDELIFT_SKIP_UPDATE_CHECK=1, TIDELIFT_CLI_SQ_SERVER_VERSION=2025.5.0.113872}
+01:32:25.483 INFO  Found 0 file(s)
+01:32:25.484 INFO  Finished creating "/Users/wenhan.shi/work/Cobol/.scannerwork/dependency-files.tar.xz" with 0 file(s) (76 bytes)
+01:32:25.510 INFO  Generated manifests archive file: dependency-files.tar.xz
+01:32:25.514 INFO  Load SCA project dependencies (done) | time=225ms
+01:32:25.514 INFO  SCM Publisher No SCM system was detected. You can use the 'sonar.scm.provider' property to explicitly specify it.
+01:32:25.520 INFO  CPD Executor 5 files had no CPD blocks
+01:32:25.520 INFO  CPD Executor Calculating CPD for 12 files
+01:32:25.528 INFO  CPD Executor CPD calculation finished (done) | time=8ms
+01:32:25.578 INFO  Analysis report generated in 46ms, dir size=1.6 MB
+01:32:25.633 INFO  Analysis report compressed in 55ms, zip size=505.7 kB
+01:32:25.667 INFO  Analysis report uploaded in 34ms
+01:32:25.668 INFO  ANALYSIS SUCCESSFUL, you can find the results at: https://wenhan.ngrok.dev/dashboard?id=cobol-localscan
+01:32:25.668 INFO  Note that you will be able to access the updated dashboard once the server has processed the submitted analysis report
+01:32:25.668 INFO  More about the report processing at https://wenhan.ngrok.dev/api/ce/task?id=b96daee5-43d6-40ff-baa0-85e62479017a
+01:32:25.687 INFO  Analysis total time: 1.897 s
+01:32:25.687 INFO  SonarScanner Engine completed successfully
+01:32:25.716 INFO  EXECUTION SUCCESS
+01:32:25.717 INFO  Total time: 4.420s
+❯
